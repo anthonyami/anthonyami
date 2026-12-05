@@ -1,5 +1,19 @@
 'use strict';
 
+function lastFmErrorMessage(body, fallback) {
+  try {
+    const data = JSON.parse(body);
+    if (data.error) {
+      const message = typeof data.message === 'string' ? data.message.replace(/[\r\n]+/g, ' ').slice(0, 160) : '';
+      return `Last.fm API ${data.error}${message ? `: ${message}` : ''}`;
+    }
+  } catch {
+    const match = body.match(/<error\s+code="(\d+)"[^>]*>([^<]{0,160})<\/error>/i);
+    if (match) return `Last.fm API ${match[1]}: ${match[2].replace(/[\r\n]+/g, ' ')}`;
+  }
+  return fallback;
+}
+
 module.exports = async function nowPlaying(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
@@ -21,9 +35,12 @@ module.exports = async function nowPlaying(req, res) {
 
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
-    if (!response.ok) throw new Error(`Last.fm HTTP ${response.status}`);
+    if (!response.ok) {
+      const body = await response.text();
+      throw new Error(lastFmErrorMessage(body, `Last.fm HTTP ${response.status}`));
+    }
     const data = await response.json();
-    if (data.error) throw new Error(`Last.fm API ${data.error}`);
+    if (data.error) throw new Error(lastFmErrorMessage(JSON.stringify(data), `Last.fm API ${data.error}`));
 
     const recent = data.recenttracks?.track;
     const track = Array.isArray(recent) ? recent[0] : recent;
