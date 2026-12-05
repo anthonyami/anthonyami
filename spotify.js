@@ -13,7 +13,6 @@
   const artist = document.getElementById('spotifyArtist');
   const link = document.getElementById('spotifyOpen');
   const avatarPresence = document.getElementById('discordAvatarStatus');
-  const presenceLabel = document.getElementById('discordPresenceLabel');
   let refreshing = false;
   let hasPresence = false;
   let socket;
@@ -35,8 +34,7 @@
       : 'offline';
     const statusNames = { online: 'Online', idle: 'Idle', dnd: 'Do Not Disturb', offline: 'Offline' };
     avatarPresence.dataset.status = discordStatus;
-    presenceLabel.dataset.status = discordStatus;
-    presenceLabel.textContent = `Discord · ${statusNames[discordStatus]}`;
+    avatarPresence.setAttribute('aria-label', `Discord status: ${statusNames[discordStatus]}`);
     hasPresence = true;
 
     const track = presence?.listening_to_spotify ? presence.spotify : null;
@@ -77,8 +75,7 @@
     } catch (_) {
       if (!hasPresence) {
         avatarPresence.dataset.status = 'unknown';
-        presenceLabel.dataset.status = 'unknown';
-        presenceLabel.textContent = 'Discord status unavailable';
+        avatarPresence.setAttribute('aria-label', 'Discord status unavailable');
       }
       if (!card.classList.contains('is-live')) showStatus('Spotify status unavailable.');
     } finally {
