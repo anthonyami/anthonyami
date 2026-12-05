@@ -13,6 +13,21 @@
 
 .identity-hero{display:grid;grid-template-columns:176px minmax(0,1fr);align-items:start;gap:18px;margin-bottom:30px}
 .identity-hero .avatar-frame{margin-bottom:0}
+.discord-avatar-status{position:absolute;left:-10px;bottom:12px;z-index:3;display:grid;place-items:center;width:30px;height:30px;border:4px solid #151518;border-radius:50%;background:#17171a;box-shadow:0 3px 12px #0007;color:#9998a3}
+.discord-avatar-status svg{display:none;width:14px;height:14px}
+.discord-avatar-status[data-status="online"]{color:#43dc82}
+.discord-avatar-status[data-status="idle"]{color:#f0b84a}
+.discord-avatar-status[data-status="dnd"]{color:#ed5260}
+.discord-avatar-status[data-status="online"] .discord-status-online,.discord-avatar-status[data-status="idle"] .discord-status-idle,.discord-avatar-status[data-status="dnd"] .discord-status-dnd,.discord-avatar-status[data-status="offline"] .discord-status-offline,.discord-avatar-status[data-status="unknown"] .discord-status-unknown{display:block}
+.discord-contact{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:13px}
+.discord-presence-label{display:inline-flex;align-items:center;gap:8px;color:#aaa5ad;font:500 .72rem/1.4 var(--mono)}
+.discord-presence-label:before{content:"";width:6px;height:6px;border-radius:50%;background:#93919c;flex:none}
+.discord-presence-label[data-status="online"]:before{background:#43dc82;box-shadow:0 0 9px #43dc8277}
+.discord-presence-label[data-status="idle"]:before{background:#f0b84a;box-shadow:0 0 8px #f0b84a66}
+.discord-presence-label[data-status="dnd"]:before{background:#ed5260;box-shadow:0 0 8px #ed526066}
+.discord-dm-link{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:7px 11px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff08;color:var(--text);font:600 .75rem/1.2 var(--sans);transition:background .2s,border-color .2s,color .2s}
+.discord-dm-link:hover{border-color:#7887ff88;background:#5865f21c;color:#c5caff}
+.discord-dm-link span{font-size:1rem}
 .spotify-card{position:relative;min-width:0;width:100%;padding:15px;border:1px solid #63424a;border-radius:18px;background:linear-gradient(145deg,#241a1e,#131316 66%);box-shadow:0 18px 42px #0005;overflow:hidden;isolation:isolate}
 .spotify-card:before{padding:1.5px;animation-duration:6s;animation-direction:reverse}
 .spotify-card [hidden]{display:none!important}
@@ -61,6 +76,10 @@ html[data-theme="light"] .spotify-open:hover{background:#eaf9ee;border-color:#66
 html[data-theme="light"] .identity{background:radial-gradient(ellipse at 24% 13%,#efdadd,transparent 58%)}
 html[data-theme="light"] .avatar-frame{background:#fff;border-color:#ca9aa3;box-shadow:0 12px 32px #5c3b4025}
 html[data-theme="light"] .avatar-badge{border-color:#fffdfb;color:#fff}
+html[data-theme="light"] .discord-avatar-status{border-color:#fffdfb;background:#f3eff0;box-shadow:0 3px 12px #5c3b4025}
+html[data-theme="light"] .discord-presence-label{color:#6d626b}
+html[data-theme="light"] .discord-dm-link{border-color:#d8d0d3;background:#fff9fa;color:#443841}
+html[data-theme="light"] .discord-dm-link:hover{border-color:#8790ee;background:#eef0ff;color:#373e91}
 html[data-theme="light"] .intro{color:#4d464e}
 html[data-theme="light"] .website-slot{color:#69616a}
 html[data-theme="light"] .website-link{color:#433740;text-decoration-color:#b72e4088}

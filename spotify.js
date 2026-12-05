@@ -12,7 +12,10 @@
   const title = document.getElementById('spotifyTitle');
   const artist = document.getElementById('spotifyArtist');
   const link = document.getElementById('spotifyOpen');
+  const avatarPresence = document.getElementById('discordAvatarStatus');
+  const presenceLabel = document.getElementById('discordPresenceLabel');
   let refreshing = false;
+  let hasPresence = false;
   let socket;
   let heartbeatTimer;
   let reconnectTimer;
@@ -27,6 +30,15 @@
   }
 
   function showPresence(presence) {
+    const discordStatus = ['online', 'idle', 'dnd', 'offline'].includes(presence?.discord_status)
+      ? presence.discord_status
+      : 'offline';
+    const statusNames = { online: 'Online', idle: 'Idle', dnd: 'Do Not Disturb', offline: 'Offline' };
+    avatarPresence.dataset.status = discordStatus;
+    presenceLabel.dataset.status = discordStatus;
+    presenceLabel.textContent = `Discord · ${statusNames[discordStatus]}`;
+    hasPresence = true;
+
     const track = presence?.listening_to_spotify ? presence.spotify : null;
     const trackId = String(track?.track_id || '');
     if (!/^[A-Za-z0-9]{22}$/.test(trackId)) {
@@ -63,6 +75,11 @@
       if (!result.success) throw new Error('Discord presence unavailable');
       showPresence(result.data);
     } catch (_) {
+      if (!hasPresence) {
+        avatarPresence.dataset.status = 'unknown';
+        presenceLabel.dataset.status = 'unknown';
+        presenceLabel.textContent = 'Discord status unavailable';
+      }
       if (!card.classList.contains('is-live')) showStatus('Spotify status unavailable.');
     } finally {
       refreshing = false;

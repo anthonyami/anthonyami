@@ -50,6 +50,13 @@
               <img id="avatar" src="assets/avatar.webp" width="176" height="176" alt="anthonyami avatar" fetchpriority="high">
             </picture>
             <span class="avatar-badge" aria-hidden="true">EVG</span>
+            <span class="discord-avatar-status" id="discordAvatarStatus" data-status="unknown" aria-hidden="true">
+              <svg class="discord-status-online" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/></svg>
+              <svg class="discord-status-idle" viewBox="0 0 24 24"><path d="M20.1 15.2A8.6 8.6 0 0 1 8.8 3.9a8.7 8.7 0 1 0 11.3 11.3Z" fill="currentColor"/></svg>
+              <svg class="discord-status-dnd" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/><path d="M8 12h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <svg class="discord-status-offline" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+              <svg class="discord-status-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="32 18"/></svg>
+            </span>
           </div>
           <section class="spotify-card" id="spotifyCard" aria-label="What I'm listening to on Spotify">
             <div class="spotify-card-heading"><span>LISTENING</span><span class="spotify-live-badge"><span class="spotify-live-dot" aria-hidden="true"></span>LIVE</span></div>
@@ -64,7 +71,13 @@
         <h1 id="profileName"><span class="sr-only">anthonyami</span><span class="typewriter" id="nameTypewriter" aria-hidden="true"><span class="typewriter-reserve">anthonyami</span><span class="typewriter-output"><span id="typedName">anthonyami</span><span class="typewriter-cursor"></span></span></span></h1>
         <p class="intro">Code, scripts<br> and community.</p>
         <p class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Lima, Peru</p>
-        <div class="website-slot"><a class="website-link" href="https://guns.lol/anthonyami" target="_blank" rel="noopener noreferrer" aria-label="Visit guns.lol/anthonyami (opens in a new tab)">guns.lol/anthonyami</a></div>
+        <div class="website-slot">
+          <a class="website-link" href="https://guns.lol/anthonyami" target="_blank" rel="noopener noreferrer" aria-label="Visit guns.lol/anthonyami (opens in a new tab)">guns.lol/anthonyami</a>
+          <div class="discord-contact">
+            <span class="discord-presence-label" id="discordPresenceLabel" aria-live="polite">Checking Discord status…</span>
+            <a class="discord-dm-link" href="https://discord.com/users/1491298399159586930" target="_blank" rel="noopener noreferrer" aria-label="Open anthonyami's Discord profile to send a direct message (new tab)">Message me on Discord <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </section>
 
       <div class="details">
